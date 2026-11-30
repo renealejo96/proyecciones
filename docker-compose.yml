@@ -29,9 +29,8 @@ services:
       - .env
     volumes:
       - postgres_data:/var/lib/postgresql/data
-    # En producción, PostgreSQL NO expone puertos a internet por seguridad (solo comunicación interna de la red de Docker)
-    # ports:
-    #   - "5477:5432"
+    ports:
+      - "127.0.0.1:5439:5432"  # Publicado exclusivamente en 127.0.0.1 para acceso vía túnel SSH (DBeaver)
     restart: always
 
   # Servicio Adminer desactivado por seguridad en producción (descomentar solo para mantenimiento)
